@@ -17,7 +17,9 @@ Training for Shader Showdowns, Shader Royales and Shader Jams.
 - [x] **01. Infinite Checkerboard (5 min)** — Zoom, translate and rotate an infinite checkerboard.
   - checker1a.glsl
   - checker1b.glsl
-- [ ] **02. Hypnotic Rings (5 min)** — Animated concentric circles with smooth edges and changing colors.
+- [x] **02. Hypnotic Rings (5 min)** — Animated concentric circles with smooth edges and changing colors.
+  - weird_radial01.glsl
+  - weird_radial02_acid_trip.glsl
 - [ ] **03. Polar Coordinates (5 min)** — Create a rotating radial pattern using distance and angle.
 - [ ] **04. 2D SDF Primitives (5 min)** — Render circles, boxes and thick line segments.
 - [ ] **05. SDF Playground (7 min)** — Combine primitives using union, subtraction and intersection.
