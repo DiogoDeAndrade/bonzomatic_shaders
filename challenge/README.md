@@ -27,7 +27,8 @@ Training for Shader Showdowns, Shader Royales and Shader Jams.
   - flower02.glsl
   - weird_radial03_acid_trip02.glsl
   - mandala01.glsl
-- [ ] **04. 2D SDF Primitives (5 min)** - Render circles, boxes and thick line segments.
+- [x] **04. 2D SDF Primitives (5 min)** - Render circles, boxes and thick line segments.
+  - sdf2d.glsl
 - [ ] **05. SDF Playground (7 min)** - Combine primitives using union, subtraction and intersection.
 - [ ] **06. Color Palette (7 min)** - Generate animated cosine-based color palettes with pleasing transitions.
 - [ ] **07. Random Tiles (7 min)** - Repeat a shape with different orientations, sizes and colors in each cell.
