@@ -28,6 +28,7 @@ layout(location = 0) out vec4 out_color; // out_color must be written in order t
 #define TAU (PI * 2)
 #define PI_OVER_TWO (PI/2)
 #define DEG_TO_RAD (PI/180)
+#define SQRT_05 0.70710678118;
 
 vec2 rotate(vec2 p, float angle)
 {
@@ -326,10 +327,120 @@ float sdf_flower(vec2 p, vec2 center, float thickness, float outerRadius, int po
   return sdf_line(q, vec2(0,0), point) - pow(1 - t, 0.5) * thickness;
 }
 
+float sdf_union(float d1, float d2)
+{
+  return min(d1, d2);
+}
+
+float sdf_intersection(float d1, float d2)
+{
+  return max(d1, d2);
+}
+
+float sdf_subtraction(float d1, float d2)
+{
+  return max(d1, -d2);
+}
+
+float sdf_xor(float d1, float d2)
+{
+    return max(min(d1, d2), -max(d1, d2));
+}
+
+float sdf_smooth_union(float d1, float d2, float k)
+{
+  float h = clamp(0.5 + 0.5 * (d2 - d1) / k, 0.0, 1.0);
+
+  return mix(d2, d1, h) - k * h * (1 - h);
+}
+
+float sdf_smooth_intersection(float d1, float d2, float k)
+{
+  float h = clamp(0.5 + 0.5 * (d2 - d1) / k, 0.0, 1.0);
+
+  return mix(d1, d2, h) + k * h * (1 - h);
+}
+
+float sdf_smooth_subtraction(float d1, float d2, float k)
+{
+  return sdf_smooth_intersection(d1, -d2, k);
+}
+
+float sdf_chamfer_union(float d1, float d2, float k)
+{
+  float dMin = min(d1, d2);
+  float bevel = (d1 + d2 - k) * SQRT_05;
+  
+  return min(dMin,bevel);
+}
+
+// Optionally, using De Morgan's rule => return -sdf_chamfer_union(-d1, -d2, k)
+float sdf_chamfer_intersection(float d1, float d2, float k)
+{
+  float dMin = max(d1, d2);
+  float bevel = (d1 + d2 + k) * SQRT_05;
+  
+  return max(dMin,bevel);
+}
+
+float sdf_round_union(float d1, float d2, float k)
+{
+  float circle = k - length(vec2(d1 - k, d2 - k));
+  
+  if ((d1 < k) && (d2 < k))
+    return circle;
+  
+  return min(d1, d2);
+}
+
+// Optionally, using De Morgan's rule => return -sdf_round_union(-d1, -d2, k)
+float sdf_round_intersection(float d1, float d2, float k)
+{
+  float circle = length(vec2(d1 + k, d2 + k)) - k;
+  
+  if ((d1 > -k) && (d2 > -k))
+    return circle;
+  
+  return max(d1, d2);
+}
+
+float sdf_onion(float d, float thickness)
+{
+  float t = thickness * 0.5;
+  return sdf_subtraction(d - t, d + t);
+}
+
+float sdf_inner_shell(float d, float thickness)
+{
+  return sdf_subtraction(d, d + thickness);
+}
+
+float sdf_outer_shell(float d, float thickness)
+{
+  return sdf_subtraction(d - thickness, d);
+}
+
 float sdf(vec2 p)
 {
-  //p = rotate(p - vec2(-0.2, -0.1), fGlobalTime) + vec2(-0.2, -0.1);
-  return sdf_flower(p, vec2(-0.2, -0.1), 0.05, 0.2, 5);
+  vec2 rotatedPoint = rotate(p - vec2(-0.2, -0.1), fGlobalTime) + vec2(-0.2, -0.1);
+
+  return sdf_onion(sdf_round_intersection(sdf_box(p, vec2(-0.2, -0.1), vec2(0.2, 0.3)),
+                                          sdf_box(p, vec2(0.2, -0.1), vec2(0.3, 0.2)), 0.05),
+                   0.02);
+  
+  //return sdf_round_intersection(sdf_box(p, vec2(-0.2, -0.1), vec2(0.2, 0.3)),
+  //                              sdf_box(p, vec2(0.2, -0.1), vec2(0.3, 0.2)), 0.05);  
+  //return sdf_round_union(sdf_box(p, vec2(-0.2, -0.1), vec2(0.2, 0.3)),
+  //                       sdf_box(p, vec2(0.2, -0.1), vec2(0.3, 0.2)), 0.04);  
+  //return sdf_chamfer_intersection(sdf_box(p, vec2(-0.2, -0.1), vec2(0.2, 0.3)),
+  //                                sdf_box(p, vec2(0.2, -0.1), vec2(0.3, 0.2)), 0.05);  
+  //return sdf_chamfer_union(sdf_box(p, vec2(-0.2, -0.1), vec2(0.2, 0.3)),
+  //                         sdf_box(p, vec2(0.2, -0.1), vec2(0.3, 0.2)), 0.04);  
+  //return sdf_smooth_subtraction(sdf_triangle(p, vec2(-0.2, -0.1), vec2(0.2, 0.2), vec2(0.3, -0.2)),
+  //                              sdf_star(rotatedPoint, vec2(-0.2, -0.1), 0.1, 0.3, 5), 0.1);  
+  //return sdf_xor(sdf_flower(p, vec2(-0.2, -0.1), 0.05, 0.2, 5),        
+  //               sdf_circle(p, vec2(-0.05,0.05), 0.2));  
+  //return sdf_flower(p, vec2(-0.2, -0.1), 0.05, 0.2, 5);
   //return sdf_star(p, vec2(-0.2, -0.1), 0.1, 0.2, 5);
   //return sdf_arc(p, vec2(-0.2, -0.1), 0.3, 10 * DEG_TO_RAD, 300 * DEG_TO_RAD) - 0.015;
   //return sdf_quad_bezier_iterative(p, vec2[](vec2(-0.2, -0.1), vec2(0.2, 0.3), vec2(0.3, -0.2))) - 0.025;
