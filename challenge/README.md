@@ -32,7 +32,8 @@ Training for Shader Showdowns, Shader Royales and Shader Jams.
 - [x] **05. SDF Playground (7 min)** - Combine primitives using union, subtraction and intersection.
   - sdf2d.glsl
   - sdf2d_materials.glsl
-- [ ] **06. Color Palette (7 min)** - Generate animated cosine-based color palettes with pleasing transitions.
+- [x] **06. Color Palette (7 min)** - Generate animated cosine-based color palettes with pleasing transitions.
+  - colors.glsl
 - [ ] **07. Random Tiles (7 min)** - Repeat a shape with different orientations, sizes and colors in each cell.
 - [ ] **08. Starfield (8 min)** - Create multiple layers of moving stars with parallax.
 - [ ] **09. Beat-Driven Geometry (8 min)** - Use texFFT and texFFTSmoothed to animate geometry.
