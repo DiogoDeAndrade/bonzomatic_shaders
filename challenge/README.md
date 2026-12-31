@@ -34,13 +34,17 @@ Training for Shader Showdowns, Shader Royales and Shader Jams.
   - sdf2d_materials.glsl
 - [x] **06. Color Palette (7 min)** - Generate animated cosine-based color palettes with pleasing transitions.
   - colors.glsl
-- [ ] **07. Random Tiles (7 min)** - Repeat a shape with different orientations, sizes and colors in each cell.
+- [x] **07. Random Tiles (7 min)** - Repeat a shape with different orientations, sizes and colors in each cell.
   - uv_stagger_repeat.glsl
   - uv_hex.glsl
   - uv_truchet.glsl
   - uv_overlap_cells.glsl
   - uv_repeat_finite.glsl
-- [ ] **08. Starfield (8 min)** - Create multiple layers of moving stars with parallax.
+- [x] **08. Starfield (8 min)** - Create multiple layers of moving stars with parallax.
+  - starfield01.glsl
+  - starfield02.glsl
+  - starfield03.glsl
+  - starfield04.glsl
 - [ ] **09. Beat-Driven Geometry (8 min)** - Use texFFT and texFFTSmoothed to animate geometry.
 - [ ] **10. Snowflake (10 min)** - Create a detailed, sixfold-symmetric procedural snowflake.
 
